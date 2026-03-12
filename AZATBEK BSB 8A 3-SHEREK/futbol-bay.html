@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚽ Futbol Haqida</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0a0a0a;
+      color: white;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background-color: #000000;
+      border-bottom: 3px solid #c8a020;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: white;
+    }
+
+    nav a {
+      color: #aaaaaa;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 15px;
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover {
+      color: #c8a020;
+      border-color: #c8a020;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 50px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    section h2 span {
+      color: #c8a020;
+    }
+
+    .kichik-yozuv {
+      color: #666666;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    /* ===== HERO ===== */
+    .hero-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 40px 0;
+    }
+
+    .rasm-ustun {
+      width: 320px;
+      vertical-align: middle;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .rasm-ustun:hover {
+      transform: scale(1.05);
+    }
+
+    .rasm-ustun img {
+      width: 300px;
+      border-radius: 12px;
+      border: 3px solid #c8a020;
+    }
+
+    .rasm-ustun .ism {
+      margin-top: 10px;
+      background-color: #c8a020;
+      color: black;
+      font-weight: bold;
+      padding: 6px 16px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .matn-ustun {
+      vertical-align: middle;
+    }
+
+    .matn-ustun p {
+      color: #bbbbbb;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    /* ===== STAT KARTALAR ===== */
+    .stat-table {
+      width: 100%;
+      margin-top: 25px;
+      border-collapse: separate;
+      border-spacing: 12px 0;
+    }
+
+    .stat-karta {
+      background-color: #1a1a1a;
+      border-top: 3px solid #c8a020;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      transition: background-color 0.2s;
+    }
+
+    .stat-karta:hover {
+      background-color: #222222;
+    }
+
+    .stat-karta .son {
+      font-size: 28px;
+      font-weight: bold;
+      color: #c8a020;
+    }
+
+    .stat-karta .nom {
+      font-size: 11px;
+      color: #666666;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ===== JADVAL ===== */
+    .klub-jadval {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #111111;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .klub-jadval thead tr {
+      background-color: #c8a020;
+    }
+
+    .klub-jadval thead th {
+      padding: 14px 18px;
+      text-align: left;
+      color: black;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .klub-jadval tbody tr {
+      border-bottom: 1px solid #222222;
+      transition: background-color 0.2s;
+    }
+
+    .klub-jadval tbody tr:hover {
+      background-color: #1a1a1a;
+    }
+
+    .klub-jadval tbody td {
+      padding: 14px 18px;
+      color: #cccccc;
+      font-size: 15px;
+    }
+
+    .klub-jadval tbody tr:nth-child(even) {
+      background-color: #141414;
+    }
+
+    /* ===== GALEREYA ===== */
+    .galereya-jadval {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 14px;
+      margin-top: 20px;
+    }
+
+    .galereya-jadval td {
+      background-color: #111111;
+      border: 1px solid #222222;
+      border-radius: 10px;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 55px;
+      width: 33%;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+    }
+
+    .galereya-jadval td:hover {
+      border-color: #c8a020;
+      background-color: #1a1a1a;
+      transform: scale(1.04);
+    }
+
+    .galereya-jadval span {
+      display: block;
+      font-size: 12px;
+      color: #666666;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    /* ===== FORMA ===== */
+    .forma {
+      background-color: #111111;
+      border: 1px solid #222222;
+      border-radius: 12px;
+      padding: 35px;
+      max-width: 550px;
+      margin-top: 20px;
+    }
+
+    .forma label {
+      display: block;
+      color: #c8a020;
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      margin-top: 16px;
+    }
+
+    .forma input,
+    .forma textarea {
+      width: 100%;
+      background-color: #1a1a1a;
+      border: 1px solid #333333;
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: white;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .forma input:focus,
+    .forma textarea:focus {
+      border-color: #c8a020;
+    }
+
+    .forma textarea {
+      height: 110px;
+      resize: vertical;
+    }
+
+    .forma button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px;
+      background-color: #c8a020;
+      color: black;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .forma button:hover {
+      background-color: #f0c830;
+    }
+
+    #muvaffaqiyat {
+      display: none;
+      margin-top: 14px;
+      background-color: #0f2a0f;
+      border: 1px solid #2a6a2a;
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+      color: #6adf6a;
+      font-weight: bold;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: #050505;
+      border-top: 1px solid #1a1a1a;
+      text-align: center;
+      padding: 25px 20px;
+    }
+
+    footer p {
+      color: #444444;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    footer .muallif {
+      font-size: 12px;
+      color: #333333;
+    }
+
+    footer .muallif span {
+      color: #c8a020;
+      font-weight: bold;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero-table,
+      .hero-table tbody,
+      .hero-table tr {
+        display: block;
+      }
+
+      .rasm-ustun,
+      .matn-ustun {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+      }
+
+      .rasm-ustun img {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .stat-table,
+      .stat-table tbody,
+      .stat-table tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .stat-karta {
+        flex: 1;
+        min-width: 120px;
+      }
+
+      .galereya-jadval td {
+        width: 48%;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+
+      nav a {
+        margin: 0 6px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding: 30px 20px;
+      }
+
+      .galereya-jadval,
+      .galereya-jadval tbody,
+      .galereya-jadval tr {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .galereya-jadval td {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>⚽ Futbol Haqida</h1>
+    <nav>
+      <a href="#asosiy">Asosiy</a>
+      <a href="#jadval">Jadval</a>
+      <a href="#galereya">Galereya</a>
+      <a href="#aloqa">Aloqa</a>
+    </nav>
+  </header>
+
+  <!-- ===== ASOSIY ===== -->
+  <section id="asosiy">
+    <h2>Futbol — <span>Hayot Tarzimiz</span></h2>
+    <p class="kichik-yozuv">Dunyo bo'ylab sevimli sport</p>
+
+    <table class="hero-table">
+      <tbody>
+        <tr>
+          <td class="rasm-ustun">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cristiano_Ronaldo_2018.jpg/800px-Cristiano_Ronaldo_2018.jpg"
+              alt="Cristiano Ronaldo"
+            />
+            <div class="ism">⭐ Cristiano Ronaldo</div>
+          </td>
+          <td class="matn-ustun">
+            <p>
+              Futbol dunyodagi eng mashhur sport turidir. Har kuni millionlab
+              insonlar futbol o'ynaydi yoki tomosha qiladi.
+            </p>
+            <p>
+              Futbol 1863-yilda Angliyada rasman qoidalar bilan belgilangan.
+              Bugun 200 dan ortiq mamlakatda o'ynaladi.
+            </p>
+
+            <table class="stat-table">
+              <tbody>
+                <tr>
+                  <td class="stat-karta">
+                    <div class="son">200+</div>
+                    <div class="nom">Mamlakat</div>
+                  </td>
+                  <td class="stat-karta">
+                    <div class="son">4B</div>
+                    <div class="nom">Muxlislar</div>
+                  </td>
+                  <td class="stat-karta">
+                    <div class="son">1863</div>
+                    <div class="nom">Asos Yil</div>
+                  </td>
+                  <td class="stat-karta">
+                    <div class="son">900+</div>
+                    <div class="nom">CR7 Gollar</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== JADVAL ===== -->
+  <section id="jadval">
+    <h2>Men <span>Yoqtirgan Klublar</span></h2>
+    <p class="kichik-yozuv">Top 5 — Azatbek tanloviga ko'ra</p>
+
+    <table class="klub-jadval">
+      <thead>
+        <tr>
+          <th>O'rin</th>
+          <th>Klub</th>
+          <th>O'yinlar</th>
+          <th>G'alabalar</th>
+          <th>Ballar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🥇 1</td>
+          <td>👑 Real Madrid</td>
+          <td>34</td>
+          <td>27</td>
+          <td>86</td>
+        </tr>
+        <tr>
+          <td>🥈 2</td>
+          <td>🔵 Barcelona</td>
+          <td>34</td>
+          <td>25</td>
+          <td>80</td>
+        </tr>
+        <tr>
+          <td>🥉 3</td>
+          <td>🔴 Bavariya</td>
+          <td>34</td>
+          <td>24</td>
+          <td>75</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>⚫ Manchester United</td>
+          <td>34</td>
+          <td>21</td>
+          <td>68</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>🖤 AC Milan</td>
+          <td>34</td>
+          <td>19</td>
+          <td>62</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== GALEREYA ===== -->
+  <section id="galereya">
+    <h2>Foto<span>galereya</span></h2>
+    <p class="kichik-yozuv">Eng yaxshi futbol lahzalari</p>
+
+    <table class="galereya-jadval">
+      <tbody>
+        <tr>
+          <td>⚽<span>Gol Lahzasi</span></td>
+          <td>🏆<span>Chempionlik</span></td>
+          <td>🥅<span>Darvoza Oldida</span></td>
+        </tr>
+        <tr>
+          <td>👟<span>Futbol Poyabzal</span></td>
+          <td>🎽<span>Jamoa Formasi</span></td>
+          <td>🌍<span>Jahon Chempionati</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== ALOQA ===== -->
+  <section id="aloqa">
+    <h2>Biz Bilan <span>Bog'laning</span></h2>
+    <p class="kichik-yozuv">Fikr va takliflaringizni yuboring</p>
+
+    <div class="forma">
+      <label for="ism">Ismingiz:</label>
+      <input type="text" id="ism" placeholder="Masalan: Azatbek" />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="email@mail.com" />
+
+      <label for="xabar">Xabaringiz:</label>
+      <textarea id="xabar" placeholder="Fikringizni yozing..."></textarea>
+
+      <button onclick="yuborish()">📨 Yuborish</button>
+
+      <div id="muvaffaqiyat">✅ Xabar yuborildi!</div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>⚽ Futbol Haqida © 2026</p>
+    <p class="muallif">created by <span>Azatbek</span></p>
+  </footer>
+
+  <script>
+    function yuborish() {
+      const ism = document.getElementById('ism').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const xabar = document.getElementById('xabar').value.trim();
+
+      if (!ism || !email || !xabar) {
+        alert("Iltimos, barcha maydonlarni to'ldiring!");
+        return;
+      }
+
+      const muvaffaqiyat = document.getElementById('muvaffaqiyat');
+      muvaffaqiyat.style.display = 'block';
+
+      document.getElementById('ism').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('xabar').value = '';
+
+      setTimeout(() => {
+        muvaffaqiyat.style.display = 'none';
+      }, 4000);
+    }
+  </script>
+
+</body>
+</html>
